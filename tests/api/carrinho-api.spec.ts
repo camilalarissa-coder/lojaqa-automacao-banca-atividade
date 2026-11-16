@@ -159,7 +159,7 @@ test.describe('API - Categorias e Carrinho', () => {
       }
     });
 
-    expect(response.status()).toBe(401);
+    expect(response.status()).toBe(403);
 
     expect(response.headers()['content-type']).toContain('application/json');
 
