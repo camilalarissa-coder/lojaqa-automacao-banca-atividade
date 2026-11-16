@@ -1,42 +1,55 @@
 
 import { test, expect } from '@playwright/test';
 
-test.describe('Wikipedia - Testes E2E', () => {
+test.describe('ViaCEP - Testes de API', () => {
+    const cepAponti = '50030210';
+    const cepErrado = '99999999';
 
-  test('CT-EXT-01 - Pesquisar e acessar um artigo', async ({ page }) => {
+  test('CT-API-EXT-01 - Consultar CEP válido da Rua da Guia', async ({ request }) => {
+    const response = await request.get(
+      `https://viacep.com.br/ws/${cepAponti}/json/`
+    );
 
-    // Acessar a página inicial
-    await page.goto('https://pt.wikipedia.org/wiki/P%C3%A1gina_principal');
+    const headers = response.headers();
+    const body = await response.json();
 
-    // Localizar o campo de pesquisa
-    const campoPesquisa = page.getByRole('searchbox').first();
+    console.log('\n--- CONSULTA DE CEP VÁLIDO ---');
+    console.log('Status Code:', response.status());
+    console.log('Content-Type:', headers['content-type']);
+    console.log('Response JSON:', JSON.stringify(body, null, 2));
 
-    // Pesquisar o artigo
-    await campoPesquisa.fill('Teste de software');
-    await campoPesquisa.press('Enter');
+    // Validar status code
+    expect(response.status()).toBe(200);
 
-    // Selecionar o resultado da pesquisa
-    await page.getByRole('link', {
-      name: 'Teste de software',
-      exact: true
-    }).first().click();
+    // Validar header
+    expect(headers['content-type']).toContain('application/json');
 
-    // Validar o título do artigo
-    await expect(
-      page.getByRole('heading', {
-        name: 'Teste de software',
-        exact: true
-      })
-    ).toBeVisible();
+    // Validar dados do endereço
+    expect(body).toMatchObject({
+      cep: '50030-210',
+      logradouro: 'Rua da Guia',
+      bairro: 'Recife',
+      localidade: 'Recife',
+      uf: 'PE'
+    });
+  });
 
-    // Validar a presença do conteúdo principal
-    await expect(
-      page.getByRole('heading', {
-        name: 'Visão geral',
-        exact: true
-      })
-    ).toBeVisible();
+  test('CT-API-EXT-02 - Consultar CEP inexistente', async ({ request }) => {
+    const response = await request.get(
+      `https://viacep.com.br/ws/${cepErrado}/json/`
+    );
 
+    const headers = response.headers();
+    const body = await response.json();
+
+    console.log('\n--- CONSULTA DE CEP INEXISTENTE ---');
+    console.log('Status Code:', response.status());
+    console.log('Content-Type:', headers['content-type']);
+    console.log('Response JSON:', JSON.stringify(body, null, 2));
+
+    expect(response.status()).toBe(200);
+    expect(headers['content-type']).toContain('application/json');
+    expect(body).toHaveProperty('erro', 'true');
   });
 
 });
