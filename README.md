@@ -156,27 +156,6 @@ Para visualizar o relatório HTML da execução:
 npm run test:report
 ```
 
-### 2. Atalhos configurados no package.json
-
-Para facilitar a execução, foram configurados os seguintes scripts:
-
-| Comando | Descrição |
-|---|---|
-| `npm test` | Executa todos os testes. |
-| `npm run test:headed` | Executa os testes com o navegador visível. |
-| `npm run test:ui` | Abre a interface interativa do Playwright. |
-| `npm run test:report` | Abre o relatório HTML da última execução. |
-
-Também é possível executar um arquivo específico utilizando os atalhos:
-
-```bash
-npm test tests/e2e/wikipedia.spec.ts
-```
-
-```bash
-npm run test:headed tests/e2e/wikipedia.spec.ts
-```
-
 ## Casos de teste
 
 ### Módulo 04 — Carrinho (E2E)
