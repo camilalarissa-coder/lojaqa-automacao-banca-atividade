@@ -12,7 +12,10 @@ export default defineConfig({
 
   workers: process.env.CI ? 2 : undefined,
 
-  reporter: 'html',
+  reporter: [
+  ['list'],
+  ['html', { open: 'never' }]
+],
 
   use: {
     baseURL: process.env.BASE_URL || 'http://localhost:3000',
