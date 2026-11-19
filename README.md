@@ -80,10 +80,6 @@ ou
 npx playwright test
 ```
 
-## Execução dos testes
-
-Os testes podem ser executados utilizando os atalhos configurados no `package.json` ou diretamente pelos comandos do Playwright.
-
 ### 1. Testes E2E — Carrinho
 
 
